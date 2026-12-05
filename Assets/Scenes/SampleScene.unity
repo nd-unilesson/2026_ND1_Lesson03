@@ -482,6 +482,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29f3758a86ab227439c3ceeef3630a98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
+  bulletPrefab: {fileID: 3959817325421923663, guid: 9133d5db7e6bf7943bb6beff55446801, type: 3}
 --- !u!50 &1442429899
 Rigidbody2D:
   serializedVersion: 5

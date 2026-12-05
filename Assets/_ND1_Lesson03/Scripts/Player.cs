@@ -11,6 +11,10 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class Player : MonoBehaviour
 {
+    // === 変数の宣言 === //
+    public GameObject bulletPrefab;     // 弾丸のプレハブを設定する
+
+
     void Start()
     {
         
@@ -20,6 +24,7 @@ public class Player : MonoBehaviour
     void Update()
     {
         Movement();     // メソッドを実行
+        Shot();         // 射撃メソッドを実装
     }
 
 
@@ -63,7 +68,17 @@ public class Player : MonoBehaviour
     /// </summary>
     public void Shot()
     {
+        if (Keyboard.current.spaceKey.wasPressedThisFrame == true)
+        {
+            Debug.Log("射撃します。");
 
+            // 弾丸の生成
+            Instantiate(
+                bulletPrefab,               // 引数1：増やしたいオブジェクト 
+                transform.position,         // 引数2：自身（Player）の座標
+                Quaternion.Euler(0, 0, 0)   // 引数3：角度
+            );
+        }
     }
 
 
@@ -73,5 +88,11 @@ public class Player : MonoBehaviour
     private void OnTriggerEnter2D( Collider2D collision )
     {
         Debug.Log($"{collision.name} と重なりました。");
+        // もし、衝突したオブジェクトのタグが、
+        // "Enemy"という文字列と等しい場合は、敵とぶつかった
+        if( collision.transform.tag == "Enemy" )
+        {
+            Dead();     // 自分(Player)を隠す
+        }
     }
 }
