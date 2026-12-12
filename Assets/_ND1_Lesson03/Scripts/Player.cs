@@ -1,5 +1,8 @@
+// ====== 機能の読み込み ====== //
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
 
 /// <summary>
 /// プレイヤークラス
@@ -93,6 +96,9 @@ public class Player : MonoBehaviour
         if( collision.transform.tag == "Enemy" )
         {
             Dead();     // 自分(Player)を隠す
+
+            // 画面を切替える（画面遷移）
+            SceneManager.LoadScene("GameOver");
         }
     }
 }
