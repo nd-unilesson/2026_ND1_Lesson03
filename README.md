@@ -1,7 +1,16 @@
 # ND1_Lesson03 『2D 横スクロールシューティングゲームサンプル』
+## 2026-12-12 Update.
+### 画面遷移の実装(SceneManager.LoadScene)
+ - TitleとGameOverの追加
+ - 各画面の遷移（[GoToScene.cs](https://github.com/nd-unilesson/2026_ND1_Lesson03/blob/main/Assets/_ND1_Lesson03/Scripts/GoToScene.cs)）
+ - 3DObject/TextMeshPro での装飾
+
+<img width="480" height="270" alt="nd1_lesson03_20261212" src="https://github.com/user-attachments/assets/02c08616-dc38-4692-8e77-a0d2580503b5" />
+
+
 ## 2026-12-05 Update.
 ### 衝突判定の実装
- - 弾丸の発射 / 移動 (Bullet.cs)
+ - 弾丸の発射 / 移動 ([Bullet.cs](https://github.com/nd-unilesson/2026_ND1_Lesson03/blob/main/Assets/_ND1_Lesson03/Scripts/Bullet.cs))
  - 敵 vs プレイヤーの判定
  - 弾丸 vs 敵の判定
 
